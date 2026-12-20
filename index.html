@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jorbin Jolly — Software Consultant & Creative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#0c0d0f; --panel:#15171a; --line:#2a2d32;
+    --ink:#f3f2ee; --muted:#9a9ea6; --accent:#d4ff4f; --accent-ink:#0c0d0f;
+    --display:'Syne', 'Helvetica Neue', Arial, sans-serif; --text:'Inter', 'Helvetica Neue', Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ground);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.02}
+  h2{font-size:clamp(36px,5vw,56px);margin-top:14px}
+
+  /* nav */
+  header{position:fixed;inset:0 0 auto 0;z-index:20;background:rgba(12,13,15,.85);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--display);font-weight:800;font-size:18px}
+  .brand span{color:var(--accent)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{font-size:14px;color:var(--muted);transition:color .2s}
+  nav a:hover{color:var(--ink)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-180px;top:-120px;width:620px;height:620px;border-radius:50%;border:1px solid var(--line)}
+  .hero::after{content:"";position:absolute;right:-60px;top:60px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2b3216,#0c0d0f 70%);opacity:.9}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(56px,9vw,128px);font-weight:800;margin:20px 0 24px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:19px;color:#c9ccd1;max-width:560px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);transition:transform .2s,background .2s,color .2s}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn.primary:hover{background:#e4ff7a}
+  .btn.ghost:hover{border-color:var(--ink)}
+  .hero-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .hero-card dl{display:grid;gap:18px}
+  .hero-card dt{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .hero-card dd{font-family:var(--display);font-size:22px;font-weight:700;margin-top:2px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+  .stat strong{display:block;font-family:var(--display);font-size:40px;color:var(--accent);line-height:1}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  section{padding:110px 0;border-top:1px solid var(--line)}
+  .lead{color:#b9bcc3;max-width:640px;margin-top:20px;font-size:17px}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .about-copy p{color:#c9ccd1;font-size:18px;margin-bottom:18px}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:#dfe1e5;background:var(--panel)}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+  .service{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .25s}
+  .service:hover{border-color:var(--accent)}
+  .service .num{font-family:var(--display);font-size:14px;color:var(--muted)}
+  .service h3{font-size:24px;margin:40px 0 10px}
+  .service p{font-size:14px;color:var(--muted)}
+
+  /* experience */
+  .timeline{margin-top:56px;display:grid;gap:0}
+  .job{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:36px 0;border-top:1px solid var(--line)}
+  .job:last-child{border-bottom:1px solid var(--line)}
+  .job time{font-size:14px;color:var(--muted);padding-top:6px}
+  .job h3{font-size:28px}
+  .job .org{color:var(--accent);font-size:15px;font-weight:600;margin:6px 0 14px}
+  .job p,.job li{color:#c2c5cb;font-size:16px}
+  .job ul{padding-left:18px;margin-top:10px;display:grid;gap:8px}
+  .job li::marker{color:var(--accent)}
+  .metric{display:inline-block;margin-top:14px;font-size:13px;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:4px 12px;font-weight:600}
+
+  /* projects */
+  .filters{display:flex;gap:8px;margin-top:40px;flex-wrap:wrap}
+  .filter{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;transition:all .2s}
+  .filter[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px}
+  .project{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px;display:flex;flex-direction:column;gap:18px;min-height:320px;transition:transform .25s,border-color .25s}
+  .project:hover{transform:translateY(-4px);border-color:#3c4046}
+  .project[hidden]{display:none}
+  .project .visual{height:150px;border-radius:14px;position:relative;overflow:hidden}
+  .project .visual.v1{background:linear-gradient(135deg,#1d2a1b,#0c0d0f)}
+  .project .visual.v2{background:linear-gradient(135deg,#222,#0c0d0f)}
+  .project .visual::after{content:"";position:absolute;inset:auto 18px 18px 18px;height:10px;border-radius:99px;background:var(--accent);opacity:.9}
+  .project .visual.v1::before{content:"";position:absolute;left:18px;top:18px;width:46%;height:60%;border-radius:12px;border:1px solid #3a4a2c}
+  .project .visual.v2::before{content:"";position:absolute;right:18px;top:18px;width:30%;height:70%;border-radius:12px;background:#2c2f34}
+  .project .tag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+  .project h3{font-size:30px}
+  .project .client{font-size:14px;color:var(--accent)}
+  .project p{color:#b9bcc3;font-size:15px}
+  .project .stack{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+  .project .stack span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--muted)}
+  .creative-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:28px}
+  .creative{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .creative h3{font-size:22px;margin-bottom:10px}
+  .creative p{font-size:14px;color:var(--muted)}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:56px}
+  .skill-card{border-top:2px solid var(--ink);padding-top:20px}
+  .skill-card h3{font-size:20px;margin-bottom:16px}
+  .bars{display:grid;gap:14px}
+  .bar-head{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:#dfe1e5}
+  .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:#dfe1e5}
+
+  /* education & achievements */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px}
+  .card h3{font-size:24px;margin:10px 0 6px}
+  .card .meta{font-size:14px;color:var(--muted)}
+  .card p{font-size:15px;color:#b9bcc3;margin-top:14px}
+  .ach{list-style:none;display:grid;gap:0;margin-top:12px}
+  .ach li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+  .ach li:first-child{border-top:none}
+  .ach small{color:var(--muted);white-space:nowrap}
+
+  /* contact */
+  .contact{padding:120px 0 60px;border-top:1px solid var(--line)}
+  .contact h2{font-size:clamp(56px,9vw,120px);font-weight:800}
+  .contact h2 span{color:var(--accent)}
+  .contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+  .contact-links a{font-size:15px}
+  footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:13px;margin-top:80px;padding-top:24px;border-top:1px solid var(--line)}
+  .to-top{color:var(--ink)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* responsive */
+  @media (max-width:960px){
+    .hero-grid,.about-grid,.two{grid-template-columns:1fr}
+    .services{grid-template-columns:1fr 1fr}
+    .skills-grid,.creative-grid{grid-template-columns:1fr 1fr}
+    .projects{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .menu-btn{display:block}
+    nav{position:absolute;top:64px;left:0;right:0;background:var(--ground);border-bottom:1px solid var(--line);display:none}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:0;padding:8px 24px}
+    nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+    .hero::before,.hero::after{display:none}
+    .services,.skills-grid,.creative-grid{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr;gap:10px}
+    .project{padding:24px}
+    .card{padding:24px}
+    section{padding:80px 0}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="brand">Jorbin<span>.</span>Jolly</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" id="menuBtn">Menu</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">What I do</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow reveal">Software Consultant · ERP · Creative</p>
+        <h1 class="reveal">Jorbin <em>Jolly</em></h1>
+        <p class="lede reveal">I build and fine-tune the systems schools run on, and make the digital things around them look and feel good. Two years of ERP work, plus years of design, video, audio and web freelancing.</p>
+        <!-- <div class="cta reveal">
+          <a class="btn primary" href="#projects">See my works... →</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div> -->
+
+        <div class="cta reveal">
+        <a class="btn primary" href="#projects">See my works... →</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="Jorbin Jolly_Resume.pdf" download="Jorbin Jolly_Resume.pdf">Download Resume ↓</a>
+        </div>
+
+      </div>
+      <aside class="hero-card reveal">
+        <dl>
+          <div><dt>Currently</dt><dd>ERP Implementation Executive</dd></div>
+          <div><dt>Based in</dt><dd>Kerala, India</dd></div>
+          <div><dt>Education</dt><dd>BSc Computer Application, MG University</dd></div>
+        </dl>
+        <div class="stats">
+          <div class="stat"><strong>2+</strong><span>Years in ERP consulting</span></div>
+          <div class="stat"><strong>25%</strong><span>Fewer data entry errors</span></div>
+          <div class="stat"><strong>50+</strong><span>Staff trained on ERP</span></div>
+          <div class="stat"><strong>2017</strong><span>Freelancing since</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <h2>Problems solved, <br>users kept happy.</h2>
+      </div>
+      <div class="about-copy reveal">
+        <p>I'm a software consultant who likes making complicated systems feel simple. Most of my days go into ERP systems for schools: tidying workflows, getting data to flow cleanly between teams, and showing people how to use the tools well.</p>
+        <p>Outside of work I'm drawn to the creative side: graphic design, video and audio editing, music production and building websites. I'm always learning, and I love travelling, which keeps my ideas fresh.</p>
+        <div class="pills">
+          <span class="pill">Client relationships</span>
+          <span class="pill">Time management</span>
+          <span class="pill">Leadership</span>
+          <span class="pill">Adaptability</span>
+          <span class="pill">Continuous learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow reveal">What I do</p>
+      <h2 class="reveal">Four disciplines, one eye for detail.</h2>
+      <div class="services">
+        <article class="service reveal"><span class="num">01</span><div><h3>ERP consulting</h3><p>Setting up, streamlining and supporting school ERP systems end to end.</p></div></article>
+        <article class="service reveal"><span class="num">02</span><div><h3>Web development</h3><p>Clean, functional websites and small software tools built to be used.</p></div></article>
+        <article class="service reveal"><span class="num">03</span><div><h3>Graphic design</h3><p>Visuals for print and screen that communicate clearly and look sharp.</p></div></article>
+        <article class="service reveal"><span class="num">04</span><div><h3>Video &amp; audio</h3><p>Editing video and sound, plus music production from first idea to final mix.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <p class="eyebrow reveal">Experience</p>
+      <h2 class="reveal">Where I've worked.</h2>
+      <div class="timeline">
+        <article class="job reveal">
+          <time>2025 — Present</time>
+          <div>
+            <h3>ERP Implementation Executive</h3>
+            <p class="org">Infogem Web Solutions Pvt. Ltd. · Chennai</p>
+            <p>Leading ERP implementation for Schoolcanvas, bringing schools onto the platform and making sure it runs smoothly for their teams.</p>
+          </div>
+        </article>
+        <article class="job reveal">
+          <time>2024 — 2025</time>
+          <div>
+            <h3>Enterprise Resource Planning (ERP) Coordinator</h3>
+            <p class="org">Carmel Province, Muvattupuzha</p>
+            <ul>
+              <li>Optimised and maintained ERP workflows, cutting data entry errors by 25% and lifting operational efficiency.</li>
+              <li>Worked with cross-functional teams to keep data integration accurate and the system working.</li>
+              <li>Trained 50+ employees on ERP usage, improving user proficiency and adoption.</li>
+              <li>Provided ongoing technical support, resolving issues quickly to minimise downtime.</li>
+            </ul>
+            <span class="metric">−25% data entry errors</span>
+          </div>
+        </article>
+        <article class="job reveal">
+          <time>2017 — Present</time>
+          <div>
+            <h3>Freelancer</h3>
+            <p class="org">Kochi, India</p>
+            <p>Graphic design, video and audio editing, and website development. I create visually compelling and functional digital content for clients.</p>
+          </div>
+        </article>
+        <article class="job reveal">
+          <time>2021 — Present</time>
+          <div>
+            <h3>Media Coordinator</h3>
+            <p class="org">Media</p>
+            <p>Coordinating media work and content across projects.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="eyebrow reveal">Projects</p>
+      <h2 class="reveal">Software I've built.</h2>
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter" aria-pressed="true" data-filter="all">All</button>
+        <button class="filter" aria-pressed="false" data-filter="web">Web &amp; systems</button>
+        <button class="filter" aria-pressed="false" data-filter="python">Python</button>
+        <button class="filter" aria-pressed="false" data-filter="php">PHP</button>
+      </div>
+      <div class="projects">
+        <article class="project reveal" data-tags="python web">
+          <!-- <div class="visual v1"></div> -->
+          <span class="tag">2023 — 2024</span>
+          <h3>ChatNest</h3>
+          <span class="client">Singularis Technologies Ltd.</span>
+          <p>A complete chatting platform, designed as a user-friendly experience and built in Python.</p>
+          <div class="stack"><span>Python</span><span>Full-stack</span><span>UX</span></div>
+        </article>
+        <article class="project reveal" data-tags="php web">
+          <!-- <div class="visual v2"></div> -->
+          <span class="tag">2022 — 2023</span>
+          <h3>Police Complaint System</h3>
+          <span class="client">Nosce Technologies Ltd.</span>
+          <p>A crime reporting system that lets people report incidents from anywhere, straight from their phone.</p>
+          <div class="stack"><span>PHP</span><span>Mobile</span><span>Reporting</span></div>
+        </article>
+        <article class="project reveal" data-tags="web">
+          <!-- <div class="visual v2"></div> -->
+          <span class="tag">2024 — 2025</span>
+          <h3>ERP Coordinator for Group of schools</h3>
+          <span class="client">Carmel Education Department Muvattupuzha</span>
+          <p>Overseeing end-to-end ERP operations across multiple campuses, streamlining admissions, attendance, fee management, timetables, and academic reporting while training staff and supporting parents for smooth digital adoption.</p>
+          <!-- <div class="stack"><span>PHP</span><span>Mobile</span><span>Reporting</span></div> -->
+        </article>
+        <article class="project reveal" data-tags="web">
+          <!-- <div class="visual v2"></div> -->
+          <span class="tag">2025 — Present</span>
+          <h3>ERP Implementation Executive & Consultant</h3>
+          <span class="client">Infogem Web Solutions PVT LTD. Chennai</span>
+          <p>Guiding organizations through end-to-end ERP lifecycles—from requirement gathering and business process mapping to system configuration, data migration, and post-go-live support. Focused on bridging the gap between technical teams and everyday users to drive smooth adoption and operational efficiency.</p>
+          <div class="stack"><span>TICKETS</span><span>TEAM MEETINGS</span><span>Reporting</span></div>
+        </article>
+      
+      </div>
+
+      <h3 class="reveal" style="font-size:28px;margin-top:80px">Creative work</h3>
+      <div class="creative-grid">
+        <div class="creative reveal"><h3>Graphic design</h3><p>Posters, social visuals and brand-led pieces for print and screen.</p></div>
+        <div class="creative reveal"><h3>Video editing</h3><p>Cutting footage into clear, engaging stories with pacing that holds attention.</p></div>
+        <div class="creative reveal"><h3>Music production</h3><p>Writing, arranging and mixing tracks, plus audio editing for video.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <p class="eyebrow reveal">Skills</p>
+      <h2 class="reveal">The toolkit.</h2>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3>Programming</h3>
+          <div class="bars">
+            <div><div class="bar-head"><span>HTML &amp; CSS</span><span>Advanced</span></div><div class="bar"><i data-w="90"></i></div></div>
+            <div><div class="bar-head"><span>Python</span><span>Advanced</span></div><div class="bar"><i data-w="80"></i></div></div>
+            <div><div class="bar-head"><span>Java</span><span>Working</span></div><div class="bar"><i data-w="65"></i></div></div>
+            <div><div class="bar-head"><span>PHP</span><span>Working</span></div><div class="bar"><i data-w="65"></i></div></div>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Tools</h3>
+          <div class="chips">
+            <span>Microsoft Office</span><span>VS Code</span><span>PyCharm</span><span>Draw.io</span><span>ERP platforms</span><span>Graphic design</span><span>Video editing</span><span>Audio editing</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>How I work</h3>
+          <div class="chips">
+            <span>Client relations</span><span>Leadership</span><span>Time management</span><span>Adaptability</span><span>Continuous learning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & ACHIEVEMENTS -->
+  <section id="learning">
+    <div class="wrap">
+      <p class="eyebrow reveal">Education &amp; achievements</p>
+      <h2 class="reveal">Learning never stops.</h2>
+      <div class="two">
+        <div class="card reveal">
+          <span class="meta">March 2024</span>
+          <h3>Bachelor of Science in Computer Application</h3>
+          <span class="meta">MG University, Kerala, India</span>
+          <p>Coursework includes computer application, the art of commercial software development, programming languages, and intro to software design and analysis.</p>
+        </div>
+        <div class="card reveal">
+          <p class="eyebrow">Certificates &amp; experience</p>
+          <ul class="ach">
+            <li><span>GenAI, Analytics Vidhya</span><small>2025</small></li>
+            <li><span>Cyber Security, HP Innovations</span><small>2021 — 2022</small></li>
+            <li><span>Internship, Nosce Techno Solution</span><small>2022 — 2023</small></li>
+            <li><span>Python Full-Stack Developer, Singularis Technologies</span><small>2023 — 2024</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="reveal">Let's build something <span>useful.</span></h2>
+      <div class="contact-links reveal">
+        <a class="btn primary" href="mailto:jorbinjollycmi@gmail.com">jorbinjollycmi@gmail.com</a>
+        <a class="btn ghost" href="tel:7561098014">+91 75610 98014</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/jorbin-jolly/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <footer>
+        <span>© 2026 Jorbin Jolly</span>
+        <a class="to-top" href="#top">Back to top ↑</a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+  // mobile menu
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('nav');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // project filters
+  document.querySelectorAll('.filter').forEach(f => f.addEventListener('click', () => {
+    const key = f.dataset.filter;
+    document.querySelectorAll('.filter').forEach(x => x.setAttribute('aria-pressed', x === f));
+    document.querySelectorAll('.project').forEach(p => {
+      const tags = p.dataset.tags.split(' ');
+      p.hidden = !(key === 'all' || tags.includes(key));
+    });
+  }));
+
+  // reveal on scroll + skill bars
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('i[data-w]').forEach(bar => bar.style.width = bar.dataset.w + '%');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal, .skill-card').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
